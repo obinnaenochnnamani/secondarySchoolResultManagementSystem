@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Enhanced Result Management System</title>
+  <!-- FontAwesome -->
+  <link rel='stylesheet' href='fontawesome/css/all.min.css'>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .container h1 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* Typing Effect */
+    .typing {
+      font-size: 1rem;
+      color: #555;
+      height: 24px; /* keeps space reserved */
+      margin-bottom: 30px;
+      border-right: 2px solid #4facfe;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .login-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #f9f9f9;
+      padding: 30px 20px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover {
+      background: #4facfe;
+      color: #fff;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .card i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    @media(max-width: 600px) {
+      .container h1 {
+        font-size: 1.5rem;
+      }
+      .card i {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fa-solid fa-brain"></i> AI-Enhanced Result Management System</h1>
+    <p class="typing" id="typing-text"></p>
+
+    <div class="login-options">
+      <a href="studentLogin.php" class="card">
+        <i class="fa-solid fa-user-graduate"></i>
+        <h3>Student Login</h3>
+      </a>
+
+      <a href="teachersLogin.php" class="card">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <h3>Teacher Login</h3>
+      </a>
+
+      <a href="adminLogin.php" class="card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>Admin Login</h3>
+      </a>
+    </div>
+
+    <footer>
+      &copy; 2025 AI-Enhanced Result Management System | Designed for Secondary Schools
+    </footer>
+  </div>
+
+  <script>
+    const text = "Hello 👋, I’m your AI assistant. Please choose your login to continue.";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typing-text").textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    window.onload = typeWriter;
+  </script>
+</body>
+</html>

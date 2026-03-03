@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Result</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: #4CAF50;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-size: 24px;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 900px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .search-box {
+        text-align: right;
+        margin-bottom: 10px;
+    }
+
+    .search-box input {
+        padding: 8px;
+        width: 200px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+    }
+
+    th {
+        background: #4CAF50;
+        color: white;
+    }
+
+    tr:hover {
+        background: #f1f1f1;
+    }
+
+    /* AI Feedback Section */
+    .ai-feedback {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f9f9ff;
+        border-left: 5px solid #4CAF50;
+        font-size: 16px;
+        color: #333;
+        min-height: 50px;
+    }
+
+    .typing {
+        border-right: 2px solid #4CAF50;
+        display: inline-block;
+        animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+        0%, 100% { border-color: transparent; }
+        50% { border-color: #4CAF50; }
+    }
+
+    /* Highlight search */
+    .highlight {
+        background: yellow;
+    }
+</style>
+</head>
+<body>
+<header>Student Check Result</header>
+
+<div class="container">
+    <h2>Your Academic Results</h2>
+
+    <!-- Search Box -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search subject...">
+    </div>
+
+    <!-- Result Table -->
+    <table id="resultTable">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mathematics</td>
+                <td>85</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <td>English</td>
+                <td>72</td>
+                <td>B</td>
+            </tr>
+            <tr>
+                <td>Physics</td>
+                <td>90</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <td>Chemistry</td>
+                <td>68</td>
+                <td>C</td>
+            </tr>
+            <tr>
+                <td>Biology</td>
+                <td>74</td>
+                <td>B</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- AI Feedback -->
+    <div class="ai-feedback">
+        <strong>AI Feedback:</strong>
+        <span id="feedbackText" class="typing"></span>
+    </div>
+</div>
+
+<script>
+    // Search filter functionality
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#resultTable tbody tr');
+
+        rows.forEach(row => {
+            let subject = row.cells[0].textContent.toLowerCase();
+            if(subject.includes(filter)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    // Typing effect for AI feedback
+    const feedbackMessages = [
+        "Great job! You scored high in Mathematics and Physics.",
+        "Focus on Chemistry to improve your grade.",
+        "Overall performance is impressive. Keep it up!"
+    ];
+
+    let index = 0;
+    let charIndex = 0;
+    const feedbackText = document.getElementById('feedbackText');
+
+    function typeFeedback() {
+        if (charIndex < feedbackMessages[index].length) {
+            feedbackText.textContent += feedbackMessages[index].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeFeedback, 50);
+        } else {
+            setTimeout(() => {
+                charIndex = 0;
+                index = (index + 1) % feedbackMessages.length;
+                feedbackText.textContent = '';
+                typeFeedback();
+            }, 3000);
+        }
+    }
+    typeFeedback();
+</script>
+
+</body>
+</html>

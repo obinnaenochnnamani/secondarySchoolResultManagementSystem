@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result & AI Feedback</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+    table th {
+      background: #4CAF50;
+      color: white;
+    }
+    table tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .chart-container {
+      margin: 30px auto;
+      padding: 20px;
+      background: #fafafa;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    .feedback-container {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e9f7ef;
+      border-left: 5px solid #4CAF50;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .typing {
+      display: inline;
+      border-right: 2px solid #333;
+      animation: blink 0.7s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <header>Student Result Portal</header>
+  <div class="container">
+    <h2>Check Your Result</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Score</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Mathematics</td><td>85</td><td>A</td></tr>
+        <tr><td>English</td><td>78</td><td>B</td></tr>
+        <tr><td>Physics</td><td>65</td><td>C</td></tr>
+        <tr><td>Chemistry</td><td>72</td><td>B</td></tr>
+        <tr><td>Biology</td><td>88</td><td>A</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Chart Section -->
+    <div class="chart-container">
+      <canvas id="resultChart" height="150"></canvas>
+    </div>
+
+    <!-- AI Feedback Section -->
+    <div class="feedback-container">
+      <strong>AI-Generated Feedback:</strong>
+      <p id="feedbackText"><span class="typing"></span></p>
+    </div>
+  </div>
+
+  <script>
+    // Interactive Bar Chart using Chart.js
+    const ctx = document.getElementById('resultChart').getContext('2d');
+    const resultChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology'],
+        datasets: [{
+          label: 'Scores',
+          data: [85, 78, 65, 72, 88],
+          backgroundColor: ['#4CAF50', '#FF9800', '#2196F3', '#9C27B0', '#F44336'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { stepSize: 10 }
+          }
+        }
+      }
+    });
+
+    // AI Feedback Typing Effect
+    const feedback = "Great job! You performed exceptionally well in Mathematics and Biology. However, focus more on Physics to improve your understanding. Keep practicing, and you'll achieve even better results!";
+    const feedbackElement = document.querySelector('.typing');
+    let i = 0;
+    function typeFeedback() {
+      if (i < feedback.length) {
+        feedbackElement.textContent += feedback.charAt(i);
+        i++;
+        setTimeout(typeFeedback, 50);
+      }
+    }
+    typeFeedback();
+  </script>
+</body>
+</html>
